@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Student Protest Simulator</title>
+    <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="title-container">
+            <h1 class="game-title">🎓 STUDENT PROTEST SIMULATOR</h1>
+            <p class="subtitle">Survive the chaos. Rally the students.</p>
+            <p class="subtitle">Defeat the Education Minister!</p>
+        </div>
+        <div class="menu-buttons">
+            <button id="btnStart" class="btn btn-primary">🚀 Start Protest</button>
+            <button id="btnHowTo" class="btn btn-secondary">📖 How to Play</button>
+            <button id="btnCredits" class="btn btn-secondary">🏆 Credits</button>
+        </div>
+        <div class="high-score-display">
+            <span>🏆 High Score: <span id="highScoreDisplay">0</span></span>
+        </div>
+    </div>
+
+    <!-- How To Play Screen -->
+    <div id="howToScreen" class="screen">
+        <h2>📖 How to Play</h2>
+        <div class="instructions">
+            <div class="inst-section">
+                <h3>🎮 Movement</h3>
+                <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> - Move your student</p>
+            </div>
+            <div class="inst-section">
+                <h3>⚔️ Attacks</h3>
+                <p><kbd>Space</kbd> - Throw Paper Airplane</p>
+                <p><kbd>1</kbd> - Throw Book</p>
+                <p><kbd>2</kbd> - Throw Answer Sheet</p>
+                <p><kbd>3</kbd> - Throw Placard</p>
+                <p><kbd>4</kbd> - Loudspeaker Attack</p>
+                <p><kbd>5</kbd> - Throw Chalk</p>
+                <p><kbd>6</kbd> - Throw Tomato</p>
+            </div>
+            <div class="inst-section">
+                <h3>💥 Special Attacks</h3>
+                <p><kbd>Q</kbd> - Viral Meme Blast</p>
+                <p><kbd>E</kbd> - Constitution Shield</p>
+                <p><kbd>R</kbd> - Student Unity Wave</p>
+                <p><kbd>F</kbd> - Trending Hashtag Attack</p>
+            </div>
+            <div class="inst-section">
+                <h3>🎯 Objective</h3>
+                <p>Survive police waves, collect students, defeat bosses!</p>
+                <p>Fill the Public Support meter to win!</p>
+            </div>
+        </div>
+        <button id="btnBackHowTo" class="btn btn-primary">⬅ Back</button>
+    </div>
+
+    <!-- Credits Screen -->
+    <div id="creditsScreen" class="screen">
+        <h2>🏆 Credits</h2>
+        <div class="credits-content">
+            <p>🎓 Student Protest Simulator</p>
+            <p>A satirical political parody game</p>
+            <p>All characters are fictional parodies</p>
+            <p>Built with pure HTML, CSS & JavaScript</p>
+            <p>No frameworks, no libraries, no backend</p>
+            <p style="margin-top:20px;">🎮 Made for fun and satire</p>
+        </div>
+        <button id="btnBackCredits" class="btn btn-primary">⬅ Back</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <!-- HUD -->
+        <div id="hud" class="hud">
+            <div class="hud-top">
+                <div class="hud-left">
+                    <div class="stat-bar">
+                        <span class="stat-label">❤️ Health</span>
+                        <div class="bar-container">
+                            <div id="healthBar" class="bar bar-health"></div>
+                        </div>
+                        <span id="healthValue" class="stat-value">100</span>
+                    </div>
+                    <div class="stat-bar">
+                        <span class="stat-label">⚡ Stamina</span>
+                        <div class="bar-container">
+                            <div id="staminaBar" class="bar bar-stamina"></div>
+                        </div>
+                        <span id="staminaValue" class="stat-value">100</span>
+                    </div>
+                </div>
+                <div class="hud-center">
+                    <div class="day-display">📅 Day <span id="dayDisplay">1</span></div>
+                    <div class="level-name" id="levelName">College Gate</div>
+                </div>
+                <div class="hud-right">
+                    <div class="stat-bar">
+                        <span class="stat-label">📢 Public Support</span>
+                        <div class="bar-container">
+                            <div id="supportBar" class="bar bar-support"></div>
+                        </div>
+                        <span id="supportValue" class="stat-value">0%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <span class="stat-label">⚠️ Gov Pressure</span>
+                        <div class="bar-container">
+                            <div id="pressureBar" class="bar bar-pressure"></div>
+                        </div>
+                        <span id="pressureValue" class="stat-value">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-bottom">
+                <div class="wanted-level">
+                    <span>Wanted Level:</span>
+                    <span id="wantedStars">⭐</span>
+                </div>
+                <div class="score-display">
+                    <span>Score: <span id="scoreDisplay">0</span></span>
+                    <span>Students: <span id="studentCount">1</span></span>
+                </div>
+                <div class="special-cooldowns">
+                    <div class="cooldown" id="cdMeme">Q: Meme <span id="cdMemeTime"></span></div>
+                    <div class="cooldown" id="cdShield">E: Shield <span id="cdShieldTime"></span></div>
+                    <div class="cooldown" id="cdWave">R: Wave <span id="cdWaveTime"></span></div>
+                    <div class="cooldown" id="cdHashtag">F: Hashtag <span id="cdHashtagTime"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game World -->
+        <div id="gameWorld" class="game-world">
+            <div id="gameLayer" class="game-layer">
+                <!-- Background elements -->
+                <div id="bgLayer" class="bg-layer"></div>
+                <!-- Entities rendered here -->
+                <div id="entitiesLayer" class="entities-layer"></div>
+                <!-- Particles rendered here -->
+                <div id="particlesLayer" class="particles-layer"></div>
+                <!-- Speech bubbles -->
+                <div id="speechLayer" class="speech-layer"></div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobileControls" class="mobile-controls">
+            <div class="mobile-dpad">
+                <button id="btnUp" class="dpad-btn">▲</button>
+                <div class="dpad-mid">
+                    <button id="btnLeft" class="dpad-btn">◀</button>
+                    <button id="btnRight" class="dpad-btn">▶</button>
+                </div>
+                <button id="btnDown" class="dpad-btn">▼</button>
+            </div>
+            <div class="mobile-actions">
+                <button id="btnAttack" class="mobile-btn">✈️</button>
+                <button id="btnSpecial" class="mobile-btn">💥</button>
+            </div>
+        </div>
+
+        <!-- Boss Health Bar -->
+        <div id="bossHud" class="boss-hud hidden">
+            <div class="boss-name" id="bossName">Boss</div>
+            <div class="bar-container boss-bar-container">
+                <div id="bossHealthBar" class="bar bar-boss"></div>
+            </div>
+        </div>
+
+        <!-- Wave Announcement -->
+        <div id="waveAnnounce" class="wave-announce hidden"></div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="pause-menu hidden">
+            <h2>⏸️ Paused</h2>
+            <button id="btnResume" class="btn btn-primary">▶ Resume</button>
+            <button id="btnRestart" class="btn btn-secondary">🔄 Restart</button>
+            <button id="btnQuit" class="btn btn-secondary">🏠 Quit to Menu</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen">
+        <h2 id="gameOverTitle">💀 Game Over</h2>
+        <p id="gameOverReason">You got arrested!</p>
+        <div class="final-stats">
+            <p>📅 Day Reached: <span id="finalDay">1</span></p>
+            <p>🏆 Final Score: <span id="finalScore">0</span></p>
+            <p>👥 Students Recruited: <span id="finalStudents">0</span></p>
+            <p>⭐ High Score: <span id="finalHighScore">0</span></p>
+        </div>
+        <div class="menu-buttons">
+            <button id="btnPlayAgain" class="btn btn-primary">🔄 Play Again</button>
+            <button id="btnMenu" class="btn btn-secondary">🏠 Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victoryScreen" class="screen">
+        <h2>🎉 VICTORY!</h2>
+        <p>Public support has reached maximum!</p>
+        <p>The students have won!</p>
+        <div class="final-stats">
+            <p>📅 Days Survived: <span id="victoryDay">5</span></p>
+            <p>🏆 Final Score: <span id="victoryScore">0</span></p>
+            <p>👥 Total Students: <span id="victoryStudents">0</span></p>
+        </div>
+        <div class="menu-buttons">
+            <button id="btnVictoryPlay" class="btn btn-primary">🔄 Play Again</button>
+            <button id="btnVictoryMenu" class="btn btn-secondary">🏠 Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Screen Effects -->
+    <div id="screenShake" class="screen-shake"></div>
+    <div id="hitFlash" class="hit-flash"></div>
+    <div id="slowMotion" class="slow-motion"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
